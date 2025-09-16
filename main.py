@@ -2,12 +2,16 @@ from fastapi import FastAPI
 import cloudinary
 from routes.events import event_router
 from routes.users import users_router
+from dotenv import load_dotenv
+import os
 
+
+load_dotenv()
 # confifigure cloudinary
 cloudinary.config(
-    cloud_name = "dyhqmkyfc",
-    api_key = "617624249245792",
-    api_secret = "cAhgM5MehvpHZu6wgW23h63n9WM"
+    cloud_name = os.getenv("CLOUDINARY_CLOUD_NAME"),
+    api_key = os.getenv("CLOUDINARY_API_KEY"),
+    api_secret = os.getenv("CLOUDINARY_API_SECRET")
 )
 
 app = FastAPI()  # These 2 lines gives you a running server
