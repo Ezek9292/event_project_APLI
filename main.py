@@ -6,6 +6,7 @@ from dotenv import load_dotenv
 import os
 
 
+
 load_dotenv()
 # confifigure cloudinary
 cloudinary.config(
@@ -14,7 +15,9 @@ cloudinary.config(
     api_secret = os.getenv("CLOUDINARY_API_SECRET")
 )
 
-app = FastAPI()  # These 2 lines gives you a running server
+app = FastAPI(
+    title= "Event Manager App"
+)  # These 2 lines gives you a running server
 
 
 @app.get("/")
